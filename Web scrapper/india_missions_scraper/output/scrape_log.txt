@@ -1,0 +1,255 @@
+=== SCRAPE SESSION STARTED: 2026-04-22T15:03:07+00:00 ===
+[INFO] [SYSTEM] Initialisation complete. Browser launched.
+[INFO] [SYSTEM] Discovered 0 country links.
+=== SCRAPE SESSION STARTED: 2026-04-22T15:09:06+00:00 ===
+[INFO] [SYSTEM] Initialisation complete. Browser launched.
+[INFO] [SYSTEM] Discovered 317 country links.
+[ERROR] [Home] Missing phone numbers.
+[ERROR] [Home] Missing raw email text.
+[ERROR] [Home] Missing decoded emails.
+[ERROR] [Home] Missing ambassador title or name on MEA page.
+[ERROR] [Home] Missing head of chancery.
+[ERROR] [Home] Timeout on attempt 1 for Home: Timeout 10000ms exceeded.
+[ERROR] [Home] Missing phone numbers.
+[ERROR] [Home] Missing raw email text.
+[ERROR] [Home] Missing decoded emails.
+[ERROR] [Home] Missing ambassador title or name on MEA page.
+[ERROR] [Home] Missing head of chancery.
+[ERROR] [Home] Timeout on attempt 2 for Home: Timeout 10000ms exceeded.
+[ERROR] [Home] Missing phone numbers.
+[ERROR] [Home] Missing raw email text.
+[ERROR] [Home] Missing decoded emails.
+[ERROR] [Home] Missing ambassador title or name on MEA page.
+[ERROR] [Home] Missing head of chancery.
+[ERROR] [Home] Timeout on attempt 3 for Home: Timeout 10000ms exceeded.
+[ERROR] [About Us] Error on attempt 1 for About Us: Error: net::ERR_ABORTED at https://www.mea.gov.in/about.htm
+[ERROR] [About MEA] Missing phone numbers.
+[ERROR] [About MEA] Missing raw email text.
+[ERROR] [About MEA] Missing decoded emails.
+[ERROR] [About MEA] Missing ambassador title or name on MEA page.
+[ERROR] [About MEA] Missing head of chancery.
+[ERROR] [About MEA] Timeout on attempt 1 for About MEA: Timeout 10000ms exceeded.
+[ERROR] [About MEA] Missing phone numbers.
+[ERROR] [About MEA] Missing raw email text.
+[ERROR] [About MEA] Missing decoded emails.
+[ERROR] [About MEA] Missing ambassador title or name on MEA page.
+[ERROR] [About MEA] Missing head of chancery.
+[ERROR] [About MEA] Timeout on attempt 2 for About MEA: Timeout 10000ms exceeded.
+[ERROR] [About MEA] Missing phone numbers.
+[ERROR] [About MEA] Missing raw email text.
+[ERROR] [About MEA] Missing decoded emails.
+[ERROR] [About MEA] Missing ambassador title or name on MEA page.
+[ERROR] [About MEA] Missing head of chancery.
+=== SCRAPE SESSION STARTED: 2026-04-22T15:18:46+00:00 ===
+[INFO] [SYSTEM] Initialisation complete. Browser launched.
+[INFO] [SYSTEM] Discovered 154 country links.
+[ERROR] [Algeria] Missing address line 1.
+[ERROR] [Algeria] Missing address line 2.
+[ERROR] [Algeria] Missing ambassador title or name on MEA page.
+[ERROR] [Algeria] Missing head of chancery.
+[ERROR] [Algeria] Timeout on attempt 1 for Algeria: Timeout 10000ms exceeded.
+[ERROR] [Algeria] Missing address line 1.
+[ERROR] [Algeria] Missing address line 2.
+[ERROR] [Algeria] Missing ambassador title or name on MEA page.
+[ERROR] [Algeria] Missing head of chancery.
+[ERROR] [Algeria] Timeout on attempt 2 for Algeria: Timeout 10000ms exceeded.
+[ERROR] [Algeria] Missing address line 1.
+[ERROR] [Algeria] Missing address line 2.
+[ERROR] [Algeria] Missing ambassador title or name on MEA page.
+[ERROR] [Algeria] Missing head of chancery.
+[ERROR] [Algeria] Timeout on attempt 3 for Algeria: Timeout 10000ms exceeded.
+[ERROR] [Angola] Missing address line 1.
+[ERROR] [Angola] Missing address line 2.
+[ERROR] [Angola] Missing ambassador title or name on MEA page.
+[ERROR] [Angola] Missing head of chancery.
+[ERROR] [Angola] Timeout on attempt 1 for Angola: Timeout 10000ms exceeded.
+[ERROR] [Angola] Missing address line 1.
+[ERROR] [Angola] Missing address line 2.
+[ERROR] [Angola] Missing ambassador title or name on MEA page.
+[ERROR] [Angola] Missing head of chancery.
+=== SCRAPE SESSION STARTED: 2026-04-22T15:49:36+00:00 ===
+[INFO] [SYSTEM] Initialisation complete. Browser launched.
+[INFO] [SYSTEM] Discovered 154 country links.
+[ERROR] [Algeria] Missing address line 1.
+[ERROR] [Algeria] Missing address line 2.
+[ERROR] [Algeria] Missing raw email text.
+[ERROR] [Algeria] Missing decoded emails.
+[ERROR] [Algeria] Missing ambassador title or name on MEA page.
+[ERROR] [Algeria] Missing head of chancery.
+[ERROR] [Angola] Missing address line 1.
+[ERROR] [Angola] Missing address line 2.
+[ERROR] [Angola] Missing ambassador title or name on MEA page.
+[ERROR] [Angola] Missing head of chancery.
+[ERROR] [Angola] Timeout during Phase 3 external site navigation.
+[ERROR] [Argentina] Missing address line 1.
+[ERROR] [Argentina] Missing address line 2.
+[ERROR] [Argentina] Missing raw email text.
+[ERROR] [Argentina] Missing decoded emails.
+[ERROR] [Argentina] Missing ambassador title or name on MEA page.
+[ERROR] [Argentina] Missing head of chancery.
+[ERROR] [Armenia] Missing address line 1.
+[ERROR] [Armenia] Missing address line 2.
+[ERROR] [Armenia] Missing raw email text.
+[ERROR] [Armenia] Missing decoded emails.
+[ERROR] [Armenia] Missing ambassador title or name on MEA page.
+[ERROR] [Armenia] Missing head of chancery.
+[ERROR] [Australia] Missing address line 1.
+[ERROR] [Australia] Missing address line 2.
+[ERROR] [Australia] Missing raw email text.
+[ERROR] [Australia] Missing decoded emails.
+[ERROR] [Australia] Missing ambassador title or name on MEA page.
+[ERROR] [Australia] Missing head of chancery.
+[ERROR] [Austria] Missing address line 1.
+[ERROR] [Austria] Missing address line 2.
+[ERROR] [Austria] Missing raw email text.
+[ERROR] [Austria] Missing decoded emails.
+[ERROR] [Austria] Missing ambassador title or name on MEA page.
+[ERROR] [Austria] Missing head of chancery.
+[ERROR] [Austria] Timeout during Phase 3 external site navigation.
+[ERROR] [Azerbaijan] Missing address line 1.
+[ERROR] [Azerbaijan] Missing address line 2.
+[ERROR] [Azerbaijan] Missing raw email text.
+[ERROR] [Azerbaijan] Missing decoded emails.
+[ERROR] [Azerbaijan] Missing head of chancery.
+[ERROR] [Bahrain] Missing address line 1.
+[ERROR] [Bahrain] Missing address line 2.
+[ERROR] [Bahrain] Missing raw email text.
+[ERROR] [Bahrain] Missing decoded emails.
+[ERROR] [Bahrain] Missing ambassador title or name on MEA page.
+[ERROR] [Bahrain] Missing head of chancery.
+[ERROR] [Bangladesh] Missing address line 1.
+[ERROR] [Bangladesh] Missing address line 2.
+[ERROR] [Bangladesh] Missing raw email text.
+[ERROR] [Bangladesh] Missing decoded emails.
+[ERROR] [Bangladesh] Missing ambassador title or name on MEA page.
+[ERROR] [Bangladesh] Missing head of chancery.
+[ERROR] [Belarus] Missing address line 1.
+[ERROR] [Belarus] Missing address line 2.
+[ERROR] [Belarus] Missing raw email text.
+[ERROR] [Belarus] Missing decoded emails.
+[ERROR] [Belarus] Missing ambassador title or name on MEA page.
+[ERROR] [Belarus] Missing head of chancery.
+[ERROR] [Belgium] Missing address line 1.
+[ERROR] [Belgium] Missing address line 2.
+[ERROR] [Belgium] Missing raw email text.
+[ERROR] [Belgium] Missing decoded emails.
+[ERROR] [Belgium] Missing ambassador title or name on MEA page.
+[ERROR] [Belgium] Missing head of chancery.
+[ERROR] [Bhutan] Missing address line 1.
+[ERROR] [Bhutan] Missing address line 2.
+[ERROR] [Bhutan] Missing raw email text.
+[ERROR] [Bhutan] Missing decoded emails.
+[ERROR] [Bhutan] Missing ambassador title or name on MEA page.
+[ERROR] [Bhutan] Missing head of chancery.
+[ERROR] [Bhutan] Timeout during Phase 3 external site navigation.
+[ERROR] [Bolivia] Missing address line 1.
+[ERROR] [Bolivia] Missing address line 2.
+[ERROR] [Bolivia] Missing phone numbers.
+[ERROR] [Bolivia] Missing raw email text.
+[ERROR] [Bolivia] Missing decoded emails.
+[ERROR] [Bolivia] Missing ambassador title or name on MEA page.
+[ERROR] [Bolivia] Missing head of chancery.
+[ERROR] [Botswana] Missing address line 1.
+[ERROR] [Botswana] Missing address line 2.
+[ERROR] [Botswana] Missing raw email text.
+[ERROR] [Botswana] Missing decoded emails.
+[ERROR] [Botswana] Missing ambassador title or name on MEA page.
+[ERROR] [Botswana] Missing head of chancery.
+[ERROR] [Brazil] Missing address line 1.
+[ERROR] [Brazil] Missing address line 2.
+[ERROR] [Brazil] Missing raw email text.
+[ERROR] [Brazil] Missing decoded emails.
+[ERROR] [Brazil] Missing ambassador title or name on MEA page.
+[ERROR] [Brazil] Missing head of chancery.
+[ERROR] [Brunei Darussalam] Missing address line 1.
+[ERROR] [Brunei Darussalam] Missing address line 2.
+[ERROR] [Brunei Darussalam] Missing raw email text.
+[ERROR] [Brunei Darussalam] Missing decoded emails.
+[ERROR] [Brunei Darussalam] Missing ambassador title or name on MEA page.
+[ERROR] [Brunei Darussalam] Missing head of chancery.
+[ERROR] [Bulgaria] Missing address line 1.
+[ERROR] [Bulgaria] Missing address line 2.
+[ERROR] [Bulgaria] Missing raw email text.
+[ERROR] [Bulgaria] Missing decoded emails.
+[ERROR] [Bulgaria] Missing ambassador title or name on MEA page.
+[ERROR] [Bulgaria] Missing head of chancery.
+=== TEST SESSION STARTED (3 countries): 2026-04-22T17:11:40+00:00 ===
+[INFO] [SYSTEM] Discovered 154 country links.
+[ERROR] [Algeria] Missing head of chancery.
+[ERROR] [Angola] Missing head of chancery.
+[ERROR] [Argentina] Missing head of chancery.
+=== TEST SESSION ENDED: 2026-04-22T17:12:32+00:00 ===
+=== TEST SESSION STARTED (3 countries): 2026-04-22T17:27:43+00:00 ===
+[INFO] [SYSTEM] Discovered 154 country links.
+[ERROR] [Algeria] Missing head of chancery.
+[ERROR] [Algeria] Missing ambassador photo URL.
+[ERROR] [Algeria] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Angola] Missing head of chancery.
+[ERROR] [Argentina] Missing head of chancery.
+[ERROR] [Argentina] Missing ambassador photo URL.
+[ERROR] [Argentina] Ambassador photo download skipped due to missing slug or URL.
+=== TEST SESSION ENDED: 2026-04-22T17:28:30+00:00 ===
+=== TEST SESSION STARTED (3 countries): 2026-04-22T17:37:41+00:00 ===
+[INFO] [SYSTEM] Discovered 154 country links.
+[ERROR] [Algeria] Missing head of chancery.
+[ERROR] [Algeria] Missing ambassador photo URL.
+[ERROR] [Algeria] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Angola] Missing head of chancery.
+[ERROR] [Angola] Timeout during Phase 3 external site navigation.
+[ERROR] [Argentina] Missing head of chancery.
+[ERROR] [Argentina] Missing ambassador photo URL.
+[ERROR] [Argentina] Ambassador photo download skipped due to missing slug or URL.
+=== TEST SESSION ENDED: 2026-04-22T17:39:00+00:00 ===
+=== VALIDATION SESSION STARTED (15 countries): 2026-04-22T18:05:35+00:00 ===
+[INFO] [SYSTEM] Discovered 154 country links.
+[ERROR] [Australia] Missing head of chancery.
+[ERROR] [Australia] Missing ambassador name on external site.
+[ERROR] [Australia] Missing ambassador photo URL.
+[ERROR] [Australia] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Brazil] Missing ambassador title or name on MEA page.
+[ERROR] [Brazil] Missing head of chancery.
+[ERROR] [Brazil] Missing ambassador name on external site.
+[ERROR] [Brazil] Missing ambassador photo URL.
+[ERROR] [Brazil] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Canada] Missing head of chancery.
+[ERROR] [Canada] Missing ambassador name on external site.
+[ERROR] [China] Missing head of chancery.
+[ERROR] [China] Missing ambassador name on external site.
+[ERROR] [Egypt] Missing head of chancery.
+[ERROR] [Egypt] Missing ambassador photo URL.
+[ERROR] [Egypt] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [France] Missing head of chancery.
+[ERROR] [France] Missing ambassador name on external site.
+[ERROR] [France] Missing ambassador photo URL.
+[ERROR] [France] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Germany] Missing head of chancery.
+[ERROR] [Germany] Missing ambassador name on external site.
+[ERROR] [Germany] Missing ambassador photo URL.
+[ERROR] [Germany] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Japan] Missing raw email text.
+[ERROR] [Japan] Missing decoded emails.
+[ERROR] [Japan] Missing head of chancery.
+[ERROR] [Kenya] Missing head of chancery.
+[ERROR] [Kenya] Missing ambassador name on external site.
+[ERROR] [Kenya] Missing ambassador photo URL.
+[ERROR] [Kenya] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Nigeria] Missing head of chancery.
+[ERROR] [Nigeria] Timeout during Phase 3 external site navigation.
+[ERROR] [Russia] Missing address line 2.
+[ERROR] [Russia] Missing head of chancery.
+[ERROR] [Russia] Missing ambassador name on external site.
+[ERROR] [Russia] Missing ambassador photo URL.
+[ERROR] [Russia] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Saudi Arabia] Missing head of chancery.
+[ERROR] [Saudi Arabia] Missing ambassador photo URL.
+[ERROR] [Saudi Arabia] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [South Africa] Missing raw email text.
+[ERROR] [South Africa] Missing decoded emails.
+[ERROR] [South Africa] Missing head of chancery.
+[ERROR] [South Africa] Missing ambassador photo URL.
+[ERROR] [South Africa] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [United Kingdom] Missing head of chancery.
+[ERROR] [United Kingdom] Missing ambassador name on external site.
+[ERROR] [United Kingdom] Missing ambassador photo URL.
+[ERROR] [United Kingdom] Ambassador photo download skipped due to missing slug or URL.
+=== VALIDATION SESSION ENDED: 2026-04-22T18:11:22+00:00 ===
