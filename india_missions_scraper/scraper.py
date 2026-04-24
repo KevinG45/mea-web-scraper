@@ -27,13 +27,21 @@ from config import (
     PAGE_LOAD_TIMEOUT,
     RETRY_DELAY,
 )
-from exporters import export_csv, export_excel, export_json
+from exporters import export_csv, export_excel, export_json, get_versioned_log_path
 from utils import (
+    clean_fax_field,
     decode_email,
     derive_mission_type,
     download_image,
+    ensure_mission_city,
     log_event,
+    looks_like_person_name,
+    looks_like_role,
+    looks_like_schedule,
+    normalize_honorific,
+    normalize_title,
     resolve_url,
+    sanitize_text,
     slugify,
 )
 
@@ -183,12 +191,24 @@ def init_record(country_name: str, mea_page_url: str) -> dict:
     return record
 
 
-def setup_logging() -> logging.Logger:
+def setup_logging(run_id: str | None = None) -> tuple[logging.Logger, Path]:
+    """Initialise a logger whose file is versioned per run.
+
+    When `run_id` is provided, the log file is named
+    `scrape_log_<run_id>.txt`.  Otherwise a fresh unused numeric suffix is
+    picked (`scrape_log.txt`, `scrape_log_2.txt`, ...).  This guarantees
+    no prior run's log is overwritten.
+
+    Returns (logger, log_path).
+    """
     logger = logging.getLogger("india_missions_scraper")
     logger.setLevel(logging.INFO)
     logger.handlers.clear()
 
-    log_path = Path(LOG_FILE)
+    if run_id:
+        log_path = Path(OUTPUT_DIR) / f"scrape_log_{run_id}.txt"
+    else:
+        log_path = get_versioned_log_path(OUTPUT_DIR)
     log_path.parent.mkdir(parents=True, exist_ok=True)
 
     file_handler = logging.FileHandler(log_path, encoding="utf-8")
@@ -198,7 +218,7 @@ def setup_logging() -> logging.Logger:
     stream_handler.setFormatter(formatter)
     logger.addHandler(file_handler)
     logger.addHandler(stream_handler)
-    return logger
+    return logger, log_path
 
 
 def write_session_marker(logger: logging.Logger, label: str):
@@ -240,6 +260,12 @@ def extract_address_lines(soup: BeautifulSoup, heading_tag=None, mission_name: s
     addr1 = find_by_id_suffix(soup, "lbl1stMissionPostAddress1")
     addr2 = find_by_id_suffix(soup, "lbl1stMissionPostAddress2")
     addr3 = find_by_id_suffix(soup, "lbl1stMissionPostAddress3")
+    # Drop any of the 3 address pieces that look like a schedule / working-hours
+    # text instead of an address (observed on ~40 records).
+    if addr2 and looks_like_schedule(addr2):
+        addr2 = ""
+    if addr3 and looks_like_schedule(addr3):
+        addr3 = ""
     if addr1:
         line1 = addr1
         line2_parts = [p for p in [addr2, addr3] if p]
@@ -265,6 +291,9 @@ def extract_address_lines(soup: BeautifulSoup, heading_tag=None, mission_name: s
             continue
         if "contact information" in normalized or "working hours" in normalized:
             break
+        # Skip any sibling that is actually schedule / working-hours text
+        if looks_like_schedule(text):
+            continue
         if text not in lines:
             lines.append(text)
     if len(lines) >= 2:
@@ -855,7 +884,7 @@ async def scrape_country(page, logger: logging.Logger, country: dict) -> dict:
                     building_url,
                 )
 
-            page_html = await page.content()
+            page_html = sanitize_text(await page.content())
             soup = BeautifulSoup(page_html, "lxml")
             (
                 mission_name,
@@ -875,7 +904,7 @@ async def scrape_country(page, logger: logging.Logger, country: dict) -> dict:
             ) = extract_mea_fields(soup)
 
             # Full-text fallback for AJAX-loaded content
-            rendered_text = await page.evaluate("() => document.body.innerText")
+            rendered_text = sanitize_text(await page.evaluate("() => document.body.innerText"))
             text_data = extract_all_from_text(rendered_text)
             if not working_hours and text_data["working_hours"]:
                 working_hours = text_data["working_hours"]
@@ -994,6 +1023,32 @@ async def scrape_country(page, logger: logging.Logger, country: dict) -> dict:
                 except requests.RequestException as exc:
                     add_error(f"MEA requests fallback failed: {exc}")
 
+            # --- Post-extraction normalization -------------------------------
+
+            # (F) Mission name: append city from the MEA URL when generic.
+            mission_name = ensure_mission_city(mission_name, mea_page_url)
+
+            # (C) Fax contamination: strip emails / schedule text leaking into fax.
+            fax, fax_leaked_emails = clean_fax_field(fax)
+            if fax_leaked_emails:
+                # Merge any recovered emails back into emails_raw so decoding
+                # picks them up.
+                merged = (emails_raw + ", " if emails_raw else "") + ", ".join(fax_leaked_emails)
+                emails_raw = merged
+
+            # (D) Title normalization + (E) title/name swap detection.
+            #   If the extracted "title" looks like a person name and the "name"
+            #   looks like a role, swap them before normalizing.
+            if ambassador_title and ambassador_name_mea and (
+                looks_like_person_name(ambassador_title) and looks_like_role(ambassador_name_mea)
+            ):
+                ambassador_title, ambassador_name_mea = ambassador_name_mea, ambassador_title
+            ambassador_title = normalize_title(ambassador_title)
+
+            # (G) Ambassador name honorific normalization.
+            ambassador_name_mea = normalize_honorific(ambassador_name_mea)
+            head_of_chancery = normalize_honorific(head_of_chancery)
+
             record["mission_name"] = mission_name
             record["mission_type"] = derive_mission_type(mission_name)
             record["address_line1"] = address_line1
@@ -1062,7 +1117,7 @@ async def scrape_country(page, logger: logging.Logger, country: dict) -> dict:
                 async def scrape_external_page(new_page):
                     await new_page.wait_for_load_state("networkidle", timeout=PAGE_LOAD_TIMEOUT)
                     await asyncio.sleep(DELAY_AFTER_NEW_TAB)
-                    external_soup = BeautifulSoup(await new_page.content(), "lxml")
+                    external_soup = BeautifulSoup(sanitize_text(await new_page.content()), "lxml")
                     ambassador_name_external, photo_url = extract_external_ambassador(external_soup)
                     record["ambassador_name_external"] = ambassador_name_external
                     if ambassador_name_external == "":
@@ -1077,10 +1132,17 @@ async def scrape_country(page, logger: logging.Logger, country: dict) -> dict:
 
                     if image_slug and resolved_photo_url:
                         ambassador_image_path = Path(IMAGES_DIR_AMBASSADORS) / f"{image_slug}.jpg"
-                        if download_image(resolved_photo_url, str(ambassador_image_path), IMAGE_DOWNLOAD_HEADERS):
+                        # Retry once to recover from transient failures that
+                        # otherwise leave `ambassador_photo_path` blank while
+                        # `ambassador_photo_url` is populated.
+                        ok = download_image(resolved_photo_url, str(ambassador_image_path), IMAGE_DOWNLOAD_HEADERS)
+                        if not ok:
+                            await asyncio.sleep(2)
+                            ok = download_image(resolved_photo_url, str(ambassador_image_path), IMAGE_DOWNLOAD_HEADERS)
+                        if ok:
                             record["ambassador_photo_path"] = str(ambassador_image_path).replace("\\", "/")
                         else:
-                            add_error("Failed to download ambassador photo.")
+                            add_error("Photo URL found but download failed — path not written")
                             phase3_errors = True
                     else:
                         add_error("Ambassador photo download skipped due to missing slug or URL.")
@@ -1179,8 +1241,10 @@ async def main():
     Path(IMAGES_DIR_MISSIONS).mkdir(parents=True, exist_ok=True)
     Path(IMAGES_DIR_AMBASSADORS).mkdir(parents=True, exist_ok=True)
 
-    logger = setup_logging()
-    write_session_marker(logger, "SCRAPE SESSION STARTED")
+    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    logger, log_path = setup_logging(run_id=run_id)
+    write_session_marker(logger, f"SCRAPE SESSION STARTED (run_id={run_id})")
+    log_event(logger, "INFO", "SYSTEM", f"Log file: {log_path}")
 
     async with async_playwright() as playwright:
         profile_dir = Path(OUTPUT_DIR) / "browser_profile"

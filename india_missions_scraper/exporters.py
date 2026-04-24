@@ -7,20 +7,49 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 
-def export_csv(records: list[dict], output_dir: str):
-    output_path = Path(output_dir) / "india_missions.csv"
+def get_versioned_path(output_dir: str, stem: str, suffix: str) -> Path:
+    """Return the next available versioned path for a given file.
+
+    Resolution order:
+      india_missions.csv  (base — used only if it does not yet exist)
+      india_missions_2.csv
+      india_missions_3.csv
+      ...
+
+    The returned path is guaranteed NOT to exist yet.
+    """
+    base = Path(output_dir) / f"{stem}{suffix}"
+    if not base.exists():
+        return base
+    n = 2
+    while True:
+        candidate = Path(output_dir) / f"{stem}_{n}{suffix}"
+        if not candidate.exists():
+            return candidate
+        n += 1
+
+
+def get_versioned_log_path(output_dir: str) -> Path:
+    """Same versioning logic for the scrape log file."""
+    return get_versioned_path(output_dir, "scrape_log", ".txt")
+
+
+def export_csv(records: list[dict], output_dir: str) -> Path:
+    output_path = get_versioned_path(output_dir, "india_missions", ".csv")
     df = pd.DataFrame(records)
     df.to_csv(output_path, index=False, encoding="utf-8-sig")
+    return output_path
 
 
-def export_json(records: list[dict], output_dir: str):
-    output_path = Path(output_dir) / "india_missions.json"
+def export_json(records: list[dict], output_dir: str) -> Path:
+    output_path = get_versioned_path(output_dir, "india_missions", ".json")
     content = json.dumps(records, ensure_ascii=False, indent=2)
     output_path.write_text(content, encoding="utf-8")
+    return output_path
 
 
-def export_excel(records: list[dict], output_dir: str):
-    output_path = Path(output_dir) / "india_missions.xlsx"
+def export_excel(records: list[dict], output_dir: str) -> Path:
+    output_path = get_versioned_path(output_dir, "india_missions", ".xlsx")
     df = pd.DataFrame(records)
     df.to_excel(output_path, index=False, engine="openpyxl")
 
@@ -67,3 +96,4 @@ def export_excel(records: list[dict], output_dir: str):
                     cell.fill = fill
 
     wb.save(output_path)
+    return output_path

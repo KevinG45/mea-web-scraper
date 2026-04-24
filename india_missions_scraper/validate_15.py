@@ -237,7 +237,7 @@ async def run_validation():
     Path(s.IMAGES_DIR_MISSIONS).mkdir(parents=True, exist_ok=True)
     Path(s.IMAGES_DIR_AMBASSADORS).mkdir(parents=True, exist_ok=True)
 
-    logger = s.setup_logging()
+    logger, _log_path = s.setup_logging()
     s.write_session_marker(logger, "VALIDATION SESSION STARTED (15 countries)")
 
     from playwright.async_api import async_playwright

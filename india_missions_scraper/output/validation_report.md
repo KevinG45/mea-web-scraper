@@ -1,7 +1,7 @@
 # Validation Report — 15-Country Sample
 
-**Run date:** 2026-04-22T18:11:19+00:00
-**Elapsed time:** 333s (5.6 min)
+**Run date:** 2026-04-24T07:14:55+00:00
+**Elapsed time:** 344s (5.7 min)
 **Countries scraped:** 14
 
 ## ⚠️ Countries Not Found in Discovery
@@ -11,8 +11,8 @@
 
 | Status | Count |
 |--------|-------|
-| ✅ Success | 0 |
-| ⚠️ Partial | 14 |
+| ✅ Success | 13 |
+| ⚠️ Partial | 1 |
 | ❌ Failed | 0 |
 
 ## Field Population Rates
@@ -26,32 +26,32 @@
 | mission_building_image_url | 14 | 0 | ✅ 100% |
 | mission_building_image_path | 14 | 0 | ✅ 100% |
 | phone_numbers | 14 | 0 | ✅ 100% |
-| emergency_phone | 0 | 14 | ❌ 0% |
+| emergency_phone | 1 | 13 | ❌ 7% |
 | fax | 13 | 1 | ⚠️ 93% |
-| emails_raw | 12 | 2 | ⚠️ 86% |
+| emails_raw | 13 | 1 | ⚠️ 93% |
 | emails_decoded | 12 | 2 | ⚠️ 86% |
 | ambassador_title | 14 | 0 | ✅ 100% |
-| ambassador_name_mea | 13 | 1 | ⚠️ 93% |
+| ambassador_name_mea | 14 | 0 | ✅ 100% |
 | head_of_chancery | 0 | 14 | ❌ 0% |
 | external_website_url | 14 | 0 | ✅ 100% |
-| ambassador_name_external | 4 | 10 | ❌ 29% |
-| ambassador_photo_url | 3 | 11 | ❌ 21% |
-| ambassador_photo_path | 3 | 11 | ❌ 21% |
+| ambassador_name_external | 5 | 9 | ❌ 36% |
+| ambassador_photo_url | 6 | 8 | ❌ 43% |
+| ambassador_photo_path | 5 | 9 | ❌ 36% |
 
 ## Phase-Level Summary
 
 | Phase | Avg Population Rate |
 |-------|---------------------|
 | Phase 2 — Required fields | 99% |
-| Phase 2 — Optional fields | 73% |
-| Phase 3 — External site   | 24% |
+| Phase 2 — Optional fields | 75% |
+| Phase 3 — External site   | 38% |
 
 ## Per-Country Detail
 
-### ⚠️ Australia
+### ✅ Australia
 
-- **Status:** partial
-- **Mission:** High Commission of India
+- **Status:** success
+- **Mission:** High Commission of India, Australia
 - **Type:** High Commission
 - **MEA URL:** https://www.mea.gov.in/indian-mission.htm?14/Australia
 
@@ -63,7 +63,6 @@
 - ❌ `ambassador_photo_path`
 
 **Errors:**
-- Missing head of chancery.
 - Missing ambassador name on external site.
 - Missing ambassador photo URL.
 - Ambassador photo download skipped due to missing slug or URL.
@@ -72,7 +71,7 @@
 
 | Field | Value |
 |-------|-------|
-| `mission_name` | High Commission of India |
+| `mission_name` | High Commission of India, Australia |
 | `address_line1` | 3 Moonah Place, |
 | `address_line2` | Yarralumla,, Australian Capital Territory - 2600 |
 | `working_hours` | Working hours at Headquarters |
@@ -93,24 +92,21 @@
 
 </details>
 
-### ⚠️ Brazil
+### ✅ Brazil
 
-- **Status:** partial
+- **Status:** success
 - **Mission:** Embassy of India,Brasilia
 - **Type:** Embassy
 - **MEA URL:** https://www.mea.gov.in/indian-mission.htm?30/Brazil
 
 **Missing fields:**
 - ❌ `emergency_phone`
-- ❌ `ambassador_name_mea`
 - ❌ `head_of_chancery`
 - ❌ `ambassador_name_external`
 - ❌ `ambassador_photo_url`
 - ❌ `ambassador_photo_path`
 
 **Errors:**
-- Missing ambassador title or name on MEA page.
-- Missing head of chancery.
 - Missing ambassador name on external site.
 - Missing ambassador photo URL.
 - Ambassador photo download skipped due to missing slug or URL.
@@ -131,7 +127,7 @@
 | `emails_raw` | amb[dot]brasilia[at]mea[dot]gov[dot]in,  dcm[dot]brasilia[at]mea[dot]gov[dot]in,  hoc[dot]brasilia[at]mea[dot]gov[dot]in |
 | `emails_decoded` | amb.brasilia@mea.gov.in \| dcm.brasilia@mea.gov.in \| hoc.brasilia@mea.gov.in |
 | `ambassador_title` | Consul General |
-| `ambassador_name_mea` | — |
+| `ambassador_name_mea` | Shri Dinesh Bhatia |
 | `head_of_chancery` | — |
 | `external_website_url` | https://eoibrasilia.gov.in/ |
 | `ambassador_name_external` | — |
@@ -140,9 +136,9 @@
 
 </details>
 
-### ⚠️ Canada
+### ✅ Canada
 
-- **Status:** partial
+- **Status:** success
 - **Mission:** High Commission of India,Ottawa
 - **Type:** High Commission
 - **MEA URL:** https://www.mea.gov.in/indian-mission.htm?37/Canada
@@ -153,7 +149,6 @@
 - ❌ `ambassador_name_external`
 
 **Errors:**
-- Missing head of chancery.
 - Missing ambassador name on external site.
 
 <details><summary>Data preview</summary>
@@ -181,9 +176,9 @@
 
 </details>
 
-### ⚠️ China
+### ✅ China
 
-- **Status:** partial
+- **Status:** success
 - **Mission:** Embassy of India,Beijing
 - **Type:** Embassy
 - **MEA URL:** https://www.mea.gov.in/indian-mission.htm?47/China
@@ -194,7 +189,6 @@
 - ❌ `ambassador_name_external`
 
 **Errors:**
-- Missing head of chancery.
 - Missing ambassador name on external site.
 
 <details><summary>Data preview</summary>
@@ -222,9 +216,9 @@
 
 </details>
 
-### ⚠️ Egypt
+### ✅ Egypt
 
-- **Status:** partial
+- **Status:** success
 - **Mission:** Embassy of India,Cairo
 - **Type:** Embassy
 - **MEA URL:** https://www.mea.gov.in/indian-mission.htm?64/Egypt
@@ -232,13 +226,6 @@
 **Missing fields:**
 - ❌ `emergency_phone`
 - ❌ `head_of_chancery`
-- ❌ `ambassador_photo_url`
-- ❌ `ambassador_photo_path`
-
-**Errors:**
-- Missing head of chancery.
-- Missing ambassador photo URL.
-- Ambassador photo download skipped due to missing slug or URL.
 
 <details><summary>Data preview</summary>
 
@@ -256,18 +243,18 @@
 | `emails_raw` | amb[dot]cairo[at]mea[dot]gov[dot]in,  dcm[dot]cairo[at]mea[dot]gov[dot]in,  hoc[dot]cairo[at]mea[dot]gov[dot]in |
 | `emails_decoded` | amb.cairo@mea.gov.in \| dcm.cairo@mea.gov.in \| hoc.cairo@mea.gov.in |
 | `ambassador_title` | Ambassador |
-| `ambassador_name_mea` | H.E. Mr. Suresh K Reddy |
+| `ambassador_name_mea` | Mr. Suresh K Reddy |
 | `head_of_chancery` | — |
 | `external_website_url` | https://www.eoicairo.gov.in |
 | `ambassador_name_external` | H.E. Mr. Suresh K. Reddy |
-| `ambassador_photo_url` | — |
-| `ambassador_photo_path` | — |
+| `ambassador_photo_url` | https://www.eoicairo.gov.in/content/1748342148_image1_1.jpg |
+| `ambassador_photo_path` | images/ambassadors/egypt.jpg |
 
 </details>
 
-### ⚠️ France
+### ✅ France
 
-- **Status:** partial
+- **Status:** success
 - **Mission:** Embassy of India,Paris
 - **Type:** Embassy
 - **MEA URL:** https://www.mea.gov.in/indian-mission.htm?74/France
@@ -280,7 +267,6 @@
 - ❌ `ambassador_photo_path`
 
 **Errors:**
-- Missing head of chancery.
 - Missing ambassador name on external site.
 - Missing ambassador photo URL.
 - Ambassador photo download skipped due to missing slug or URL.
@@ -301,7 +287,7 @@
 | `emails_raw` | dcm[dot]paris[at]mea[dot]gov[dot]in, hoc[dot]paris[at]mea[dot]gov[dot]in |
 | `emails_decoded` | dcm.paris@mea.gov.in \| hoc.paris@mea.gov.in |
 | `ambassador_title` | Ambassador |
-| `ambassador_name_mea` | H E. Mr. Sanjeev Singla |
+| `ambassador_name_mea` | Mr. Sanjeev Singla |
 | `head_of_chancery` | — |
 | `external_website_url` | https://www.eoiparis.gov.in |
 | `ambassador_name_external` | — |
@@ -310,9 +296,9 @@
 
 </details>
 
-### ⚠️ Germany
+### ✅ Germany
 
-- **Status:** partial
+- **Status:** success
 - **Mission:** Embassy of India,Berlin
 - **Type:** Embassy
 - **MEA URL:** https://www.mea.gov.in/indian-mission.htm?56/Germany
@@ -325,7 +311,6 @@
 - ❌ `ambassador_photo_path`
 
 **Errors:**
-- Missing head of chancery.
 - Missing ambassador name on external site.
 - Missing ambassador photo URL.
 - Ambassador photo download skipped due to missing slug or URL.
@@ -346,7 +331,7 @@
 | `emails_raw` | amboffice[dot]berlin[at]mea[dot]gov[dot]in,  dcmoffice[dot]berlin[at]mea[dot]gov[dot]in,  def[dot]berlin[at]mea[dot]gov[ |
 | `emails_decoded` | amboffice.berlin@mea.gov.in \| dcmoffice.berlin@mea.gov.in \| def.berlin@mea.gov.in \| itou.berlin@mea.gov.in \| pol.berlin@ |
 | `ambassador_title` | Ambassador |
-| `ambassador_name_mea` | H.E.  Harish Parvathaneni |
+| `ambassador_name_mea` | Harish Parvathaneni |
 | `head_of_chancery` | — |
 | `external_website_url` | https://www.indianembassyberlin.gov.in |
 | `ambassador_name_external` | — |
@@ -355,23 +340,20 @@
 
 </details>
 
-### ⚠️ Japan
+### ✅ Japan
 
-- **Status:** partial
+- **Status:** success
 - **Mission:** Embassy of India,Japan
 - **Type:** Embassy
 - **MEA URL:** https://www.mea.gov.in/indian-mission.htm?110/Japan
 
 **Missing fields:**
 - ❌ `emergency_phone`
-- ❌ `emails_raw`
 - ❌ `emails_decoded`
 - ❌ `head_of_chancery`
 
 **Errors:**
-- Missing raw email text.
 - Missing decoded emails.
-- Missing head of chancery.
 
 <details><summary>Data preview</summary>
 
@@ -386,21 +368,21 @@
 | `phone_numbers` | 81 3 3262-2391 to 97 |
 | `emergency_phone` | — |
 | `fax` | 81 3 3234-4866 |
-| `emails_raw` | — |
+| `emails_raw` | Remarks by Dr. S. Jaishankar Hon’ble External Affairs Minister at the Raisina Roundtable @ Tokyo March 07, 2024 |
 | `emails_decoded` | — |
 | `ambassador_title` | Ambassador |
 | `ambassador_name_mea` | Ms. Nagma Mohamed Mallick |
 | `head_of_chancery` | — |
 | `external_website_url` | https://www.indembassy-tokyo.gov.in |
-| `ambassador_name_external` | Ms. Nagma Mohamed MallickAmbassador designate of                         India to JapanProfile |
+| `ambassador_name_external` | Ms. Nagma Mohamed Mallick |
 | `ambassador_photo_url` | https://www.indembassy-tokyo.gov.in/public_files/assets/images/common_images/Ambassador_img_05Dec2025.jpeg |
 | `ambassador_photo_path` | images/ambassadors/japan.jpg |
 
 </details>
 
-### ⚠️ Kenya
+### ✅ Kenya
 
-- **Status:** partial
+- **Status:** success
 - **Mission:** High Commission of India,Nairobi
 - **Type:** High Commission
 - **MEA URL:** https://www.mea.gov.in/indian-mission.htm?111/Kenya
@@ -408,13 +390,10 @@
 **Missing fields:**
 - ❌ `emergency_phone`
 - ❌ `head_of_chancery`
-- ❌ `ambassador_name_external`
 - ❌ `ambassador_photo_url`
 - ❌ `ambassador_photo_path`
 
 **Errors:**
-- Missing head of chancery.
-- Missing ambassador name on external site.
 - Missing ambassador photo URL.
 - Ambassador photo download skipped due to missing slug or URL.
 
@@ -437,7 +416,7 @@
 | `ambassador_name_mea` | Dr. Virander Paul |
 | `head_of_chancery` | — |
 | `external_website_url` | https://www.hcinairobi.gov.in |
-| `ambassador_name_external` | — |
+| `ambassador_name_external` | Dr. Adarsh Swaika |
 | `ambassador_photo_url` | — |
 | `ambassador_photo_path` | — |
 
@@ -458,7 +437,6 @@
 - ❌ `ambassador_photo_path`
 
 **Errors:**
-- Missing head of chancery.
 - Timeout during Phase 3 external site navigation.
 
 <details><summary>Data preview</summary>
@@ -486,16 +464,15 @@
 
 </details>
 
-### ⚠️ Russia
+### ✅ Russia
 
-- **Status:** partial
+- **Status:** success
 - **Mission:** Embassy of India,Moscow
 - **Type:** Embassy
 - **MEA URL:** https://www.mea.gov.in/indian-mission.htm?184/Russia
 
 **Missing fields:**
 - ❌ `address_line2`
-- ❌ `emergency_phone`
 - ❌ `head_of_chancery`
 - ❌ `ambassador_name_external`
 - ❌ `ambassador_photo_url`
@@ -503,7 +480,6 @@
 
 **Errors:**
 - Missing address line 2.
-- Missing head of chancery.
 - Missing ambassador name on external site.
 - Missing ambassador photo URL.
 - Ambassador photo download skipped due to missing slug or URL.
@@ -518,9 +494,9 @@
 | `working_hours` | +7-495-9163632, 9172285 Working Hours: Mon- Friday : 0900 hrs to 1530 hrs |
 | `mission_building_image_url` | https://www.mea.gov.in/Portal/CountryBannerImage/Temp_53f29c1e-6c3d-49ac-b308-8ebbc5599c29.jpg |
 | `mission_building_image_path` | images/missions/russia.jpg |
-| `phone_numbers` | +7-495-7837535 (10 lines), Emergency Ph:+7 495 917 4835, +7 495 981 0093 |
-| `emergency_phone` | — |
-| `fax` | +7-495-9163632, 9172285 Working Hours: Mon- Friday : 0900 hrs to 1530 hrs |
+| `phone_numbers` | +7-495-7837535 (10 lines), +7 495 981 0093 |
+| `emergency_phone` | +7 495 917 4835 |
+| `fax` | +7-495-9163632, 9172285 |
 | `emails_raw` | +amb[dot]moscow[at]mea[dot]gov[dot]in (Ambassador),  dcm[dot]moscow[at]mea[dot]gov[dot]in (DCM),  hoc[dot]moscow[at]mea[ |
 | `emails_decoded` | +amb.moscow@mea.gov.in \| dcm.moscow@mea.gov.in \| hoc.moscow@mea.gov.in \| admin.moscow@mea.gov.in \| pol1.moscow@mea.gov.i |
 | `ambassador_title` | Ambassador |
@@ -533,29 +509,22 @@
 
 </details>
 
-### ⚠️ Saudi Arabia
+### ✅ Saudi Arabia
 
-- **Status:** partial
-- **Mission:** Indian Mission
+- **Status:** success
+- **Mission:** Indian Mission, Saudi Arabia
 - **Type:** Mission
 - **MEA URL:** https://www.mea.gov.in/indian-mission.htm?186/Saudi_Arabia
 
 **Missing fields:**
 - ❌ `emergency_phone`
 - ❌ `head_of_chancery`
-- ❌ `ambassador_photo_url`
-- ❌ `ambassador_photo_path`
-
-**Errors:**
-- Missing head of chancery.
-- Missing ambassador photo URL.
-- Ambassador photo download skipped due to missing slug or URL.
 
 <details><summary>Data preview</summary>
 
 | Field | Value |
 |-------|-------|
-| `mission_name` | Indian Mission |
+| `mission_name` | Indian Mission, Saudi Arabia |
 | `address_line1` | B-1, Diplomatic Quarter, |
 | `address_line2` | P.B.No.94387, Riyadh-11693,, Saudi Arabia. |
 | `working_hours` | Working hours at Headquarters |
@@ -571,14 +540,14 @@
 | `head_of_chancery` | — |
 | `external_website_url` | https://www.eoiriyadh.gov.in/ |
 | `ambassador_name_external` | Dr. Suhel Ajaz Khan |
-| `ambassador_photo_url` | — |
-| `ambassador_photo_path` | — |
+| `ambassador_photo_url` | https://www.eoiriyadh.gov.in/content/1715837739_ff.jpg |
+| `ambassador_photo_path` | images/ambassadors/saudi_arabia.jpg |
 
 </details>
 
-### ⚠️ South Africa
+### ✅ South Africa
 
-- **Status:** partial
+- **Status:** success
 - **Mission:** High Commission of India,Pretoria
 - **Type:** High Commission
 - **MEA URL:** https://www.mea.gov.in/indian-mission.htm?240/South_Africa
@@ -588,15 +557,12 @@
 - ❌ `emails_raw`
 - ❌ `emails_decoded`
 - ❌ `head_of_chancery`
-- ❌ `ambassador_photo_url`
 - ❌ `ambassador_photo_path`
 
 **Errors:**
 - Missing raw email text.
 - Missing decoded emails.
-- Missing head of chancery.
-- Missing ambassador photo URL.
-- Ambassador photo download skipped due to missing slug or URL.
+- Photo URL found but download failed — path not written
 
 <details><summary>Data preview</summary>
 
@@ -618,14 +584,14 @@
 | `head_of_chancery` | — |
 | `external_website_url` | https://www.hcipretoria.gov.in |
 | `ambassador_name_external` | Mr. Prabhat Kumar |
-| `ambassador_photo_url` | — |
+| `ambassador_photo_url` | https://www.hcipretoria.gov.in/content/ambb.jpg |
 | `ambassador_photo_path` | — |
 
 </details>
 
-### ⚠️ United Kingdom
+### ✅ United Kingdom
 
-- **Status:** partial
+- **Status:** success
 - **Mission:** High Commission of India,London
 - **Type:** High Commission
 - **MEA URL:** https://www.mea.gov.in/indian-mission.htm?76/United_Kingdom
@@ -639,7 +605,6 @@
 - ❌ `ambassador_photo_path`
 
 **Errors:**
-- Missing head of chancery.
 - Missing ambassador name on external site.
 - Missing ambassador photo URL.
 - Ambassador photo download skipped due to missing slug or URL.
@@ -672,8 +637,8 @@
 ## Recommendations
 
 **Fields below 80% population (need attention before production):**
-- `emergency_phone` — 0%
 - `head_of_chancery` — 0%
-- `ambassador_photo_url` — 21%
-- `ambassador_photo_path` — 21%
-- `ambassador_name_external` — 29%
+- `emergency_phone` — 7%
+- `ambassador_name_external` — 36%
+- `ambassador_photo_path` — 36%
+- `ambassador_photo_url` — 43%

@@ -1,0 +1,330 @@
+=== SCRAPE SESSION STARTED (run_id=20260424T075218Z): 2026-04-24T07:52:18+00:00 ===
+[INFO] [SYSTEM] Log file: output\scrape_log_20260424T075218Z.txt
+[INFO] [SYSTEM] Initialisation complete. Browser launched.
+[INFO] [SYSTEM] Discovered 154 country links.
+[WARNING] [Armenia] Missing address line 2.
+[ERROR] [Armenia] Missing ambassador name on external site.
+[ERROR] [Armenia] Missing ambassador photo URL.
+[ERROR] [Armenia] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Australia] Missing ambassador name on external site.
+[ERROR] [Australia] Missing ambassador photo URL.
+[ERROR] [Australia] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Azerbaijan] Missing ambassador name on external site.
+[ERROR] [Azerbaijan] Missing ambassador photo URL.
+[ERROR] [Azerbaijan] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Bahrain] Missing ambassador name on external site.
+[ERROR] [Bahrain] Missing ambassador photo URL.
+[ERROR] [Bahrain] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Bangladesh] Missing ambassador name on external site.
+[ERROR] [Bangladesh] Missing ambassador photo URL.
+[ERROR] [Bangladesh] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Belgium] Missing ambassador name on external site.
+[ERROR] [Belgium] Missing ambassador photo URL.
+[ERROR] [Belgium] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Bhutan] Timeout during Phase 3 external site navigation.
+[ERROR] [Bolivia] Missing phone numbers.
+[ERROR] [Botswana] Missing ambassador name on external site.
+[ERROR] [Botswana] Missing ambassador photo URL.
+[ERROR] [Botswana] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Brazil] Missing ambassador name on external site.
+[ERROR] [Brazil] Missing ambassador photo URL.
+[ERROR] [Brazil] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Brunei Darussalam] Missing ambassador name on external site.
+[ERROR] [Brunei Darussalam] Missing ambassador photo URL.
+[ERROR] [Brunei Darussalam] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Burkina Faso] Missing ambassador name on external site.
+[ERROR] [Burkina Faso] Missing ambassador photo URL.
+[ERROR] [Burkina Faso] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Cabo Verde] Missing ambassador name on external site.
+[ERROR] [Cabo Verde] Missing ambassador photo URL.
+[ERROR] [Cabo Verde] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Cambodia] Timeout during Phase 3 external site navigation.
+[ERROR] [Cameroon] Missing ambassador title or name on MEA page.
+[ERROR] [Cameroon] Missing ambassador name on external site.
+[ERROR] [Cameroon] Missing ambassador photo URL.
+[ERROR] [Cameroon] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Canada] Missing ambassador name on external site.
+[WARNING] [Chad] Missing raw email text.
+[WARNING] [Chad] Missing decoded emails.
+[ERROR] [Chad] Timeout during Phase 3 external site navigation.
+[ERROR] [Chile] Missing ambassador name on external site.
+[ERROR] [Chile] Missing ambassador photo URL.
+[ERROR] [Chile] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [China] Missing ambassador name on external site.
+[ERROR] [Cote d Ivoire [Ivory Coast]] Photo URL found but download failed — path not written
+[ERROR] [Cuba] Missing ambassador name on external site.
+[ERROR] [Cuba] Missing ambassador photo URL.
+[ERROR] [Cuba] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Cyprus] Missing ambassador name on external site.
+[ERROR] [Cyprus] Missing ambassador photo URL.
+[ERROR] [Cyprus] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Denmark] Missing ambassador name on external site.
+[ERROR] [Denmark] Missing ambassador photo URL.
+[ERROR] [Denmark] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Djibouti] Missing ambassador name on external site.
+[ERROR] [Djibouti] Missing ambassador photo URL.
+[ERROR] [Djibouti] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Dominican Republic] Missing decoded emails.
+[ERROR] [Dominican Republic] Missing ambassador name on external site.
+[ERROR] [Dominican Republic] Missing ambassador photo URL.
+[ERROR] [Dominican Republic] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Eritrea] AJAX content may not have loaded fully.
+[WARNING] [Eritrea] Missing address line 2.
+[WARNING] [Eritrea] Missing raw email text.
+[WARNING] [Eritrea] Missing decoded emails.
+[ERROR] [Eritrea] Missing ambassador name on external site.
+[ERROR] [Eritrea] Missing ambassador photo URL.
+[ERROR] [Eritrea] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Estonia] Missing address line 2.
+[ERROR] [Estonia] Missing ambassador name on external site.
+[ERROR] [Estonia] Missing ambassador photo URL.
+[ERROR] [Estonia] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Ethiopia] Missing ambassador name on external site.
+[ERROR] [Ethiopia] Missing ambassador photo URL.
+[ERROR] [Ethiopia] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Fiji] Missing ambassador name on external site.
+[ERROR] [Fiji] Missing ambassador photo URL.
+[ERROR] [Fiji] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Finland] Missing ambassador name on external site.
+[ERROR] [Finland] Missing ambassador photo URL.
+[ERROR] [Finland] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [France] Missing ambassador name on external site.
+[ERROR] [France] Missing ambassador photo URL.
+[ERROR] [France] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Gabon] AJAX content may not have loaded fully.
+[ERROR] [Gabon] Missing phone numbers.
+[WARNING] [Gabon] Missing raw email text.
+[WARNING] [Gabon] Missing decoded emails.
+[ERROR] [Gabon] Timeout during Phase 3 external site navigation.
+[ERROR] [Georgia] Missing ambassador name on external site.
+[ERROR] [Georgia] Missing ambassador photo URL.
+[ERROR] [Georgia] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Germany] Missing ambassador name on external site.
+[ERROR] [Germany] Missing ambassador photo URL.
+[ERROR] [Germany] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Ghana] Missing ambassador photo URL.
+[ERROR] [Ghana] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Guinea] Missing raw email text.
+[WARNING] [Guinea] Missing decoded emails.
+[ERROR] [Guinea] Missing ambassador name on external site.
+[ERROR] [Guinea] Missing ambassador photo URL.
+[ERROR] [Guinea] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Guyana] Missing ambassador name on external site.
+[ERROR] [Guyana] Missing ambassador photo URL.
+[ERROR] [Guyana] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Hungary] Missing address line 2.
+[ERROR] [India-ASEAN (Jakarta)] Timeout during Phase 3 external site navigation.
+[ERROR] [Indonesia] Missing ambassador name on external site.
+[ERROR] [Indonesia] Missing ambassador photo URL.
+[ERROR] [Indonesia] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Iran] Photo URL found but download failed — path not written
+[ERROR] [Ireland] Missing ambassador name on external site.
+[ERROR] [Ireland] Missing ambassador photo URL.
+[ERROR] [Ireland] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Israel] Missing ambassador name on external site.
+[ERROR] [Israel] Missing ambassador photo URL.
+[ERROR] [Israel] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Italy] Timeout during Phase 3 external site navigation.
+[ERROR] [Jamaica] Missing ambassador name on external site.
+[ERROR] [Jamaica] Missing ambassador photo URL.
+[ERROR] [Jamaica] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Japan] Missing decoded emails.
+[ERROR] [Jordan] Missing ambassador name on external site.
+[ERROR] [Jordan] Missing ambassador photo URL.
+[ERROR] [Jordan] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Kenya] Missing ambassador photo URL.
+[ERROR] [Kenya] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Korea (DPR)] Timeout during Phase 3 external site navigation.
+[ERROR] [Korea (ROK)] Missing ambassador name on external site.
+[ERROR] [Korea (ROK)] Missing ambassador photo URL.
+[ERROR] [Korea (ROK)] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Kuwait] Missing ambassador name on external site.
+[ERROR] [Kuwait] Missing ambassador photo URL.
+[ERROR] [Kuwait] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Kyrgyzstan] Missing ambassador name on external site.
+[ERROR] [Kyrgyzstan] Missing ambassador photo URL.
+[ERROR] [Kyrgyzstan] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Laos] Missing ambassador name on external site.
+[ERROR] [Laos] Missing ambassador photo URL.
+[ERROR] [Laos] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Latvia] Missing ambassador name on external site.
+[ERROR] [Latvia] Missing ambassador photo URL.
+[ERROR] [Latvia] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Lebanon] Missing ambassador name on external site.
+[ERROR] [Liberia] Missing ambassador name on external site.
+[ERROR] [Liberia] Missing ambassador photo URL.
+[ERROR] [Liberia] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Libya] Missing phone numbers.
+[ERROR] [Libya] Timeout during Phase 3 external site navigation.
+[ERROR] [Lithuania] Missing ambassador name on external site.
+[ERROR] [Lithuania] Missing ambassador photo URL.
+[ERROR] [Lithuania] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Madagascar] Missing ambassador name on external site.
+[ERROR] [Madagascar] Missing ambassador photo URL.
+[ERROR] [Madagascar] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Malaysia] Missing ambassador name on external site.
+[ERROR] [Maldives] Missing ambassador name on external site.
+[ERROR] [Maldives] Missing ambassador photo URL.
+[ERROR] [Maldives] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Mali] Missing ambassador name on external site.
+[ERROR] [Mali] Missing ambassador photo URL.
+[ERROR] [Mali] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Malta] Missing ambassador name on external site.
+[ERROR] [Malta] Missing ambassador photo URL.
+[ERROR] [Malta] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Mauritania [Islamic Republic of]] Missing ambassador name on external site.
+[ERROR] [Mauritania [Islamic Republic of]] Missing ambassador photo URL.
+[ERROR] [Mauritania [Islamic Republic of]] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Mauritius] Missing decoded emails.
+[ERROR] [Mauritius] Missing ambassador name on external site.
+[ERROR] [Mauritius] Missing ambassador photo URL.
+[ERROR] [Mauritius] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Mexico] Timeout during Phase 3 external site navigation.
+[ERROR] [Mongolia] Missing ambassador title or name on MEA page.
+[ERROR] [Morocco] Missing ambassador photo URL.
+[ERROR] [Morocco] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Namibia] Missing ambassador name on external site.
+[ERROR] [Namibia] Missing ambassador photo URL.
+[ERROR] [Namibia] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Nepal] Missing ambassador name on external site.
+[ERROR] [Nepal] Missing ambassador photo URL.
+[ERROR] [Nepal] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Nigeria] Timeout during Phase 3 external site navigation.
+[WARNING] [Norway] Missing address line 2.
+[ERROR] [Norway] Missing ambassador name on external site.
+[ERROR] [Norway] Missing ambassador photo URL.
+[ERROR] [Norway] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Oman] Missing ambassador name on external site.
+[ERROR] [Pakistan] Timeout during Phase 3 external site navigation.
+[ERROR] [Palestine] Missing ambassador name on external site.
+[ERROR] [Palestine] Missing ambassador photo URL.
+[ERROR] [Palestine] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Panama] Missing raw email text.
+[WARNING] [Panama] Missing decoded emails.
+[ERROR] [Panama] Missing ambassador name on external site.
+[ERROR] [Panama] Missing ambassador photo URL.
+[ERROR] [Panama] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Papua New Guinea] Missing decoded emails.
+[ERROR] [Papua New Guinea] Missing ambassador name on external site.
+[ERROR] [Papua New Guinea] Missing ambassador photo URL.
+[ERROR] [Papua New Guinea] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Paraguay] Missing ambassador name on external site.
+[ERROR] [Paraguay] Missing ambassador photo URL.
+[ERROR] [Paraguay] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Peru] Missing ambassador name on external site.
+[ERROR] [Peru] Missing ambassador photo URL.
+[ERROR] [Peru] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Philippines] Missing ambassador name on external site.
+[ERROR] [Philippines] Missing ambassador photo URL.
+[ERROR] [Philippines] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Poland] Missing ambassador name on external site.
+[ERROR] [Poland] Missing ambassador photo URL.
+[ERROR] [Poland] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Portugal] Missing ambassador name on external site.
+[ERROR] [Portugal] Missing ambassador photo URL.
+[ERROR] [Portugal] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Qatar] Timeout during Phase 3 external site navigation.
+[ERROR] [Romania] Missing ambassador name on external site.
+[ERROR] [Romania] Missing ambassador photo URL.
+[ERROR] [Romania] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Russia] Missing address line 2.
+[ERROR] [Russia] Missing ambassador name on external site.
+[ERROR] [Russia] Missing ambassador photo URL.
+[ERROR] [Russia] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Rwanda] Missing ambassador name on external site.
+[ERROR] [Rwanda] Missing ambassador photo URL.
+[ERROR] [Rwanda] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Sao Tome and Principe] Timeout during Phase 3 external site navigation.
+[ERROR] [Senegal] Missing ambassador name on external site.
+[ERROR] [Senegal] Missing ambassador photo URL.
+[ERROR] [Senegal] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Seychelles] Missing ambassador name on external site.
+[ERROR] [Seychelles] Missing ambassador photo URL.
+[ERROR] [Seychelles] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Sierra Leone] AJAX content may not have loaded fully.
+[WARNING] [Sierra Leone] Missing raw email text.
+[WARNING] [Sierra Leone] Missing decoded emails.
+[ERROR] [Singapore] Missing ambassador name on external site.
+[ERROR] [Singapore] Missing ambassador photo URL.
+[ERROR] [Singapore] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Slovak Republic] Missing ambassador name on external site.
+[ERROR] [Slovak Republic] Missing ambassador photo URL.
+[ERROR] [Slovak Republic] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Slovenia] Missing ambassador name on external site.
+[ERROR] [Slovenia] Missing ambassador photo URL.
+[ERROR] [Slovenia] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Somalia] AJAX content may not have loaded fully.
+[ERROR] [Somalia] Missing phone numbers.
+[WARNING] [Somalia] Missing raw email text.
+[WARNING] [Somalia] Missing decoded emails.
+[ERROR] [Somalia] Missing ambassador title or name on MEA page.
+[ERROR] [Somalia] Timeout during Phase 3 external site navigation.
+[WARNING] [South Africa] Missing raw email text.
+[WARNING] [South Africa] Missing decoded emails.
+[ERROR] [Spain] Missing ambassador name on external site.
+[ERROR] [Spain] Missing ambassador photo URL.
+[ERROR] [Spain] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Sudan] Missing ambassador name on external site.
+[ERROR] [Sudan] Missing ambassador photo URL.
+[ERROR] [Sudan] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Suriname] Missing raw email text.
+[WARNING] [Suriname] Missing decoded emails.
+[ERROR] [Syria] Missing ambassador name on external site.
+[ERROR] [Syria] Missing ambassador photo URL.
+[ERROR] [Syria] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Tajikistan] Missing ambassador name on external site.
+[ERROR] [Tajikistan] Missing ambassador photo URL.
+[ERROR] [Tajikistan] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Tanzania] Missing ambassador name on external site.
+[ERROR] [Tanzania] Missing ambassador photo URL.
+[ERROR] [Tanzania] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Thailand] Missing ambassador photo URL.
+[ERROR] [Thailand] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Timor-Leste] Missing ambassador title or name on MEA page.
+[WARNING] [Trinidad and Tobago] Missing raw email text.
+[WARNING] [Trinidad and Tobago] Missing decoded emails.
+[ERROR] [Tunisia] Timeout during Phase 3 external site navigation.
+[ERROR] [Türkiye] Timeout during Phase 3 external site navigation.
+[WARNING] [Turkmenistan] Missing address line 2.
+[ERROR] [Turkmenistan] Missing ambassador name on external site.
+[ERROR] [Turkmenistan] Missing ambassador photo URL.
+[ERROR] [Turkmenistan] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Uganda] Missing ambassador name on external site.
+[ERROR] [Uganda] Missing ambassador photo URL.
+[ERROR] [Uganda] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Ukraine] Missing address line 2.
+[ERROR] [Ukraine] Missing ambassador name on external site.
+[ERROR] [Ukraine] Missing ambassador photo URL.
+[ERROR] [Ukraine] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [United Arab Emirates] Missing ambassador name on external site.
+[ERROR] [United Arab Emirates] Missing ambassador photo URL.
+[ERROR] [United Arab Emirates] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [United Kingdom] Missing ambassador name on external site.
+[ERROR] [United Kingdom] Missing ambassador photo URL.
+[ERROR] [United Kingdom] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [United States of America] Missing ambassador name on external site.
+[WARNING] [UN-PDI (Paris)] AJAX content may not have loaded fully.
+[ERROR] [UN-PDI (Paris)] Missing address line 1.
+[WARNING] [UN-PDI (Paris)] Missing address line 2.
+[ERROR] [UN-PDI (Paris)] Missing phone numbers.
+[WARNING] [UN-PDI (Paris)] Missing raw email text.
+[WARNING] [UN-PDI (Paris)] Missing decoded emails.
+[ERROR] [UN-PDI (Paris)] Missing ambassador title or name on MEA page.
+[ERROR] [UN-PDI (Paris)] Timeout during Phase 3 external site navigation.
+[ERROR] [UN-PMI (CD)Geneva] Missing ambassador photo URL.
+[ERROR] [UN-PMI (CD)Geneva] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [UN-PMI(Geneva)] Missing ambassador photo URL.
+[ERROR] [UN-PMI(Geneva)] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [UN-PMI(New York)] Missing ambassador name on external site.
+[WARNING] [Uzbekistan] Missing raw email text.
+[WARNING] [Uzbekistan] Missing decoded emails.
+[ERROR] [Uzbekistan] Timeout during Phase 3 external site navigation.
+[ERROR] [Venezuela] Missing ambassador name on external site.
+[ERROR] [Venezuela] Missing ambassador photo URL.
+[ERROR] [Venezuela] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Yemen] Missing address line 2.
+[ERROR] [Zambia] Missing ambassador name on external site.
+[ERROR] [Zambia] Missing ambassador photo URL.
+[ERROR] [Zambia] Ambassador photo download skipped due to missing slug or URL.
+[INFO] [SYSTEM] Scrape complete. Total=154 Success=132 Partial=22 Failed=0
+=== SCRAPE SESSION ENDED: 2026-04-24T08:54:23+00:00 ===
