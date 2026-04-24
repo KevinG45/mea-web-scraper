@@ -1,0 +1,31 @@
+=== VALIDATION SESSION STARTED (15 countries): 2026-04-24T07:08:45+00:00 ===
+[INFO] [SYSTEM] Discovered 154 country links.
+[ERROR] [Australia] Missing ambassador name on external site.
+[ERROR] [Australia] Missing ambassador photo URL.
+[ERROR] [Australia] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Brazil] Missing ambassador name on external site.
+[ERROR] [Brazil] Missing ambassador photo URL.
+[ERROR] [Brazil] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Canada] Missing ambassador name on external site.
+[ERROR] [China] Missing ambassador name on external site.
+[ERROR] [France] Missing ambassador name on external site.
+[ERROR] [France] Missing ambassador photo URL.
+[ERROR] [France] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Germany] Missing ambassador name on external site.
+[ERROR] [Germany] Missing ambassador photo URL.
+[ERROR] [Germany] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [Japan] Missing decoded emails.
+[ERROR] [Kenya] Missing ambassador photo URL.
+[ERROR] [Kenya] Ambassador photo download skipped due to missing slug or URL.
+[ERROR] [Nigeria] Timeout during Phase 3 external site navigation.
+[WARNING] [Russia] Missing address line 2.
+[ERROR] [Russia] Missing ambassador name on external site.
+[ERROR] [Russia] Missing ambassador photo URL.
+[ERROR] [Russia] Ambassador photo download skipped due to missing slug or URL.
+[WARNING] [South Africa] Missing raw email text.
+[WARNING] [South Africa] Missing decoded emails.
+[ERROR] [South Africa] Photo URL found but download failed — path not written
+[ERROR] [United Kingdom] Missing ambassador name on external site.
+[ERROR] [United Kingdom] Missing ambassador photo URL.
+[ERROR] [United Kingdom] Ambassador photo download skipped due to missing slug or URL.
+=== VALIDATION SESSION ENDED: 2026-04-24T07:15:00+00:00 ===

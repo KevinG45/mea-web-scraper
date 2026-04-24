@@ -1,86 +1,111 @@
-# Fix Phase 3 External Site Ambassador Extraction
+# Scraper Fixes & Versioned Output
 
-The latest scrape run (2026-04-23T15:41:22) shows **Phase 2 (MEA data) working well** — mission names, addresses, phones, emails, and external URLs are all being extracted successfully for most countries. The remaining errors are concentrated in **Phase 3 (external embassy site scraping)** where ambassador names and photos fail to extract from ~70% of external sites.
+Fix all data quality issues identified in the analysis, and ensure every new scrape run writes to a new versioned file (never overwrites).
 
-## Error Analysis
-
-From the latest run log, the errors fall into three categories:
-
-| Error Type | Count (est.) | Root Cause |
-|---|---|---|
-| Missing ambassador name on external site | ~60 countries | `extract_external_ambassador()` patterns don't match site layouts |
-| Missing ambassador photo URL | ~60 countries | Photo `<img>` not found in known containers |
-| Timeout during Phase 3 | ~12 countries | External site unreachable or very slow |
-| Failed photo download | ~3 countries | DNS resolution failure / 404 |
-
-## Root Causes Identified
-
-### 1. Name Extraction Regex Too Restrictive (Primary)
-The name cleanup regex on line 596 of `scraper.py`:
-```python
-m = re.match(r'^((?:H\.E\.\s+|Shri\s+|Dr\.\s+|Ms\.\s+|Mr\.\s+)?[A-Z][a-z]+(?:[\s\-][A-Z][a-z.]+){1,5})', name)
-```
-This **discards names that don't match title-case patterns** — names with initials (e.g., "S. Kumaran"), names with particles ("de", "al-"), ALL-CAPS names that don't convert cleanly, or names with commas/extra text.
-
-### 2. Missing Pattern for `profileInfo` List Layout
-The Algiers debug shows a layout pattern not covered by any existing rule:
-```html
-<ul class="profileInfo">
-  <li>
-    <div class="profileInfoCover">...</div>
-    <div class="profileInfoCont">
-      <h3 class="title4">Ambassador's Desk</h3>
-      <p>Dr. Swati Vijay Kulkarni</p>
-      <a class="viewProfileLink">View Profile</a>
-    </div>
-  </li>
-</ul>
-```
-Pattern B *should* handle this since it targets `profileInfoCont`, but the `found_head` check uses `any(k in n for k in ("ambassador", "high commissioner", "desk"))` — the word "desk" matches "Ambassador's Desk" ✓. However, the next child text is the name, and it **should work**. The issue may be that the `<a>View Profile</a>` tag gets grabbed as the "name" on some sites if the `<p>` name tag is missing or empty.
-
-### 3. Photo Container Class Mismatch
-The code checks `ambassadorPhoto`, `profileif`, `profileInfoCover` for photo images. But from the debug data, the `profileInfoCover` div doesn't contain an `<img>` — the photo is in a separate `ambassadorPhoto` div **outside** the `profileInfoCover` on some sites. The photo `alt` text uses "Ambassador Profile" not "ambassador profile" matching, and the image extension may be `.svg` which `img` alt-text match won't find.
+---
 
 ## Proposed Changes
 
-### [MODIFY] [scraper.py](file:///c:/Users/kmgs4/Documents/Web%20scrapper/india_missions_scraper/scraper.py)
+### `exporters.py` — Versioned file naming
+#### [MODIFY] exporters.py
 
-#### Fix 1: Relax the Name Cleanup Regex (Line ~596)
-- Remove the aggressive regex that discards non-matching names
-- Instead: strip known noise phrases ("View Profile", "Speeches & Interviews") and trim, but **keep the original name** if no regex match
-- Add more honorific prefixes: `Smt\.`, `Mrs\.`, `Amb\.`, `H\.E\.`
+All three export functions (`export_csv`, `export_json`, `export_excel`) currently hardcode `india_missions.*`.  
+**Fix:** Introduce a `get_versioned_path(output_dir, stem, suffix)` helper that returns `india_missions.csv`, and if it exists, tries `india_missions_2.csv`, `india_missions_3.csv`, etc. All three exporters use this helper. The function will also accept a `run_label` (timestamp) so the log file is also versioned.
 
-#### Fix 2: Add Pattern F for `profileInfo` List Container
-- Search for `<ul class="profileInfo">` or `<div class="mb-3">` which wraps the ambassador desk section in the new template
-- Extract `<p>` text after `<h3>` heading, filtering out "View Profile" / "Speeches" link text
+---
 
-#### Fix 3: Improve Photo URL Extraction
-- Add fallback to search for `<img>` inside `ambassadorBox` (already exists) AND also inside `div.mb-3` container
-- Check `<img>` tags with `alt` containing "Ambassador" (case-insensitive) anywhere on the page
-- Handle `.svg` photo URLs
+### `utils.py` — Email decoder + surrogate-safe text
 
-#### Fix 4: Add Direct Navigation Fallback for External Sites
-- When the modal click → new tab flow times out, fall back to opening the external URL directly in a new tab (already exists at line 1129-1140, but improve it)
-- Add a shorter timeout specifically for the modal confirmation step, with a faster fallback to direct navigation
+#### [MODIFY] utils.py
 
-#### Fix 5: Navigate to Ambassador Profile Sub-Page When Homepage Fails
-- After failing to find ambassador name/photo on the homepage, use the `find_ambassador_profile_url()` function (already defined at line 603) to get the profile sub-page URL
-- Navigate to that URL in the same new tab and retry extraction
+| Bug | Fix |
+|---|---|
+| `decode_email` splits on `,` only — misses `\|` separator | Split on both `,` and `\|` |
+| `decode_email` doesn't strip `[` and `\n` artifacts | Strip `[`, `]`, `\n` from each email token |
+| `decode_email` doesn't handle working-hours text leaking in | Validate each token with `@` and basic email regex before keeping |
+| No surrogate-safe string sanitiser | Add `sanitize_text(s)` that calls `s.encode('utf-16','surrogatepass').decode('utf-16')` to strip lone surrogates (fixes Uzbekistan `UnicodeEncodeError`) |
+
+---
+
+### `scraper.py` — All parsing & normalization fixes
+
+#### [MODIFY] scraper.py
+
+**A. Surrogate-safe HTML capture (Uzbekistan fix)**  
+Replace every `await page.content()` and `await page.evaluate("() => document.body.innerText")` with a call through `sanitize_text()` so lone surrogates (emoji artifacts) never reach the parser.
+
+**B. Address / working-hours bleed (~40 records)**  
+In `extract_address_lines`, after collecting raw siblings, strip any text that contains "Working Hours" or looks like a schedule (day-time pattern). The `working_hours` field already captures this text independently — address_line2 should not duplicate it.
+
+```python
+SCHEDULE_PAT = re.compile(
+    r'\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b'
+    r'|Working\s+Hours?'
+    r'|\d{1,2}[:.]\d{2}\s*(?:AM|PM|am|pm)',
+    re.IGNORECASE
+)
+```
+Any collected address sibling that matches `SCHEDULE_PAT` is discarded.
+
+**C. FAX contamination (Angola + 9 overloaded records)**  
+After extracting `fax`, apply a post-process:
+- If the fax value contains `@` → it's an email, move it to `emails_raw` and clear fax.
+- Strip everything after the first `\n`, "Working Hours", or a 2nd phone number separated by a common delimiter — keep only the first clean number.
+
+**D. Ambassador title normalization**  
+After extracting `ambassador_title`, run `normalize_title(t)`:
+```
+- Strip trailing `:` and `*`
+- Title-case "AMBASSADOR" → "Ambassador"
+- Collapse "Ambassador of India" → "Ambassador"
+- Normalize "Charge D' Affaires" / "Charge d' Affaires" → "Chargé d'Affaires a.i."
+- "Consul General" stays as-is
+```
+
+**E. Fiji title/name swap detection**  
+After extracting title+name, check: if the title looks like a person name (contains spaces, honorific like Shri/Mr/Dr) and the name looks like a role title (Ambassador/High Commissioner), swap them.
+
+```python
+ROLE_WORDS = {"ambassador", "high commissioner", "consul general", "chargé d'affaires", "charge d'affaires"}
+NAME_HONORIFICS = {"shri", "mr", "ms", "dr", "h.e.", "sh."}
+```
+
+**F. Mission name with city (21 generic names)**  
+After scraping `mission_name`, if it matches exactly `"Embassy of India"` or `"High Commission of India"` (no city), extract the city from `mea_page_url` query string and append it: e.g. `"Embassy of India, Accra"`.
+
+**G. Ambassador name honorific normalization**  
+After extracting `ambassador_name_mea`, apply `normalize_honorific(name)`:
+- `"Sh."` → `"Shri"`  
+- `"H.E."` prefix removed (it's an address form, not a name prefix)  
+- Strip leading/trailing whitespace and double spaces
+
+**H. `emails_decoded` bracket/newline cleanup**  
+Already partly fixed in `utils.py`. Additionally, after building `emails_decoded`, strip any token containing no `@` sign (working hours text that leaked through).
+
+**I. Photo path fix (6 records with URL but no path)**  
+In `scrape_external_page`, when `ambassador_photo_path` is not set but `ambassador_photo_url` is non-empty, log a specific warning `"Photo URL found but download failed — path not written"`. This is an existing race condition; the fix ensures the download is retried once before giving up.
+
+**J. Versioned log file**  
+`setup_logging()` accepts an optional `run_id` string and names the log `scrape_log_<run_id>.txt`.
+
+---
+
+### `config.py` — Minor cleanup
+
+Remove `emergency_phone` from the schema fields entirely is **not** done in the scraper (it might be populated for Russia); instead, just don't raise a `required_missing` error for it. This is already the case — no change needed in config.
+
+---
 
 ## Verification Plan
 
-### Automated Tests
-- Run the scraper against 5 representative countries: Algeria (success baseline), Australia (currently failing), France (currently failing), China (currently failing), Kenya (partially succeeding)
-- Compare error counts before/after
+### Automated (post-run checks)
+- Run `python scraper.py` once against the live MEA site.
+- Confirm `india_missions_2.*` files are created (not overwriting `india_missions.*`).
+- Spot-check Fiji: title = "High Commissioner", name = a person name.
+- Spot-check Angola: `fax` should NOT contain `@`.
+- Spot-check Zimbabwe: `address_line2` should NOT contain schedule text.
+- Spot-check Uzbekistan: no `UnicodeEncodeError` in log.
 
-### Manual Verification
-- Check that the output JSON contains `ambassador_name_external` and `ambassador_photo_url` for the test countries
-- Verify downloaded ambassador photos are valid images
-
-## Open Questions
-
-> [!IMPORTANT]
-> The scraper was started by the user and ran partway through 154 countries (got through Kyrgyzstan in the log output provided). Is the scraper still running, or has it been stopped? Should I make the fixes and you re-run, or should I wait for the current run to complete first?
-
-> [!NOTE]
-> ~12 countries time out during Phase 3 due to embassy sites being genuinely unreachable (DNS failures, slow servers). These are infrastructure issues that can't be fixed in code — they can only be logged as `partial` status.
+### Manual
+- Open the new Excel file and verify the color-coded status rows look correct.
+- Confirm versioned files appear in `output/` folder.
